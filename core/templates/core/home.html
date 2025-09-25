@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Home | SchoolSite{% endblock %}
+{% block content %}
+<div class="home-hero text-center d-flex flex-column justify-content-center align-items-center">
+  <h1 class="mb-4">Welcome to School Announcements</h1>
+  <p class="lead">Stay updated with the latest news and updates from our school.</p>
+  <a href="/announcements/" class="btn btn-light btn-lg">View Announcements</a>
+</div>
+
+<style>
+  .home-hero {
+    background: url("{% static 'images/school.jpg' %}") no-repeat center center;
+    background-size: cover;
+    height: 100vh; /* full screen */
+    width: 100%;
+    color: #f8f9fa; /* light font color */
+  }
+  .home-hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+  }
+  .home-hero p {
+    font-size: 1.25rem;
+  }
+</style>
+{% endblock %}

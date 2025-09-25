@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}Announcements | SchoolSite{% endblock %}
+{% block content %}
+<h2 class="mb-3">School Announcements</h2>
+<ul class="list-group">
+  {% for ann in announcements %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ ann.title }}</span>
+      <a href="{% url 'announcement_detail' ann.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No announcements available.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+{% block title %}{{ announcement.title }} | SchoolSite{% endblock %}
+{% block content %}
+<h2>{{ announcement.title }}</h2>
+<p><small class="text-muted">Posted on {{ announcement.created_at|date:"M d, Y" }}</small></p>
+
+<!-- Collapsible content -->
+<div id="announcement-container" style="max-height: 120px; overflow: hidden; position: relative; transition: max-height 0.5s ease;">
+  <p>{{ announcement.content }}</p>
+
+  <!-- fade effect when collapsed -->
+  <div id="fade-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(to top, white, transparent);"></div>
+</div>
+
+<div class="mt-3">
+  <button id="show-more" class="btn btn-success btn-sm">Show More</button>
+  <button id="show-less" class="btn btn-danger btn-sm d-none">Show Less</button>
+</div>
+
+<script>
+  const container = document.getElementById("announcement-container");
+  const overlay = document.getElementById("fade-overlay");
+  const btnMore = document.getElementById("show-more");
+  const btnLess = document.getElementById("show-less");
+
+  btnMore.addEventListener("click", () => {
+    container.style.maxHeight = "2000px"; // expand fully
+    overlay.style.display = "none"; // hide fade
+    btnMore.classList.add("d-none");
+    btnLess.classList.remove("d-none");
+  });
+
+  btnLess.addEventListener("click", () => {
+    container.style.maxHeight = "90px"; // collapse
+    overlay.style.display = "block"; // show fade again
+    btnLess.classList.add("d-none");
+    btnMore.classList.remove("d-none");
+  });
+</script>
+{% endblock %}
